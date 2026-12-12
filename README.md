@@ -1,5 +1,8 @@
 # XYJson — XML · YAML · JSON Converter
 
+[![Version](https://vsmarketplacebadges.dev/version-short/ryo8000.xyjson.svg)](https://marketplace.visualstudio.com/items?itemName=ryo8000.xyjson)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/ryo8000.xyjson.svg)](https://marketplace.visualstudio.com/items?itemName=ryo8000.xyjson)
+
 Working with API responses, config files, or legacy XML? Convert between formats and pretty-print or minify your data in seconds — without leaving VS Code.
 
 - **Convert** XML ↔ YAML ↔ JSON, or format (pretty-print / minify) in place
