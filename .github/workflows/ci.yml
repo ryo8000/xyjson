@@ -1,6 +1,9 @@
 name: CI
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -12,7 +15,8 @@ jobs:
     permissions:
       contents: read
     outputs:
-      test-needed: ${{ steps.filter.outputs.test-needed }}
+      # Pushes to main always run the full test so the badge reflects main.
+      test-needed: ${{ github.event_name == 'push' || steps.filter.outputs.test-needed == 'true' }}
 
     steps:
       - name: Checkout
@@ -23,6 +27,7 @@ jobs:
 
       - name: Check changed files
         id: filter
+        if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
@@ -88,7 +93,8 @@ jobs:
   dependency-review:
     name: Dependency review
     needs: check-changes
-    if: needs.check-changes.outputs.test-needed == 'true'
+    # The action needs a pull request's base and head to compare.
+    if: github.event_name == 'pull_request' && needs.check-changes.outputs.test-needed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
